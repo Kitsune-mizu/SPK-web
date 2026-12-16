@@ -22,22 +22,50 @@ st.markdown("""
 h1 {
     margin-bottom: 0.2rem;
     font-size: 1.85rem;
+    color: #2E211B;
 }
 h2, h3 {
     margin-top: 0.5rem;
     margin-bottom: 0.45rem;
+    color: #5C4033;
+}
+h4 {
+    margin-top: 0.4rem;
+    margin-bottom: 0.45rem;
+    color: #5E7260;
+}
+[data-testid="stCaptionContainer"] {
+    color: #78675C;
+}
+section[data-testid="stSidebar"] {
+    border-right: 1px solid #E2D5C5;
 }
 button[data-baseweb="tab"] {
     padding: 0.65rem 1rem;
     font-weight: 500;
+    color: #78675C;
+}
+button[data-baseweb="tab"][aria-selected="true"] {
+    color: #2E211B;
+    background: rgba(140, 98, 57, 0.08);
+    border-radius: 8px 8px 0 0;
 }
 div[data-testid="stMetric"] {
-    background: rgba(128, 128, 128, 0.06);
-    border: 1px solid rgba(128, 128, 128, 0.18);
+    background: #F6EFE6;
+    border: 1px solid #E2D5C5;
+    border-top: 3px solid #5E7260;
     border-radius: 10px;
     padding: 0.85rem 1rem;
 }
+[data-testid="stMetricLabel"] {
+    color: #78675C;
+}
+[data-testid="stMetricValue"] {
+    color: #6E4726;
+}
 div[data-testid="stVerticalBlockBorderWrapper"] {
+    background: #FFFDF9;
+    border-color: #E2D5C5 !important;
     border-radius: 12px;
     padding: 0.65rem 0.85rem;
 }
@@ -52,6 +80,7 @@ div[data-testid="stImage"] img {
 }
 div[data-testid="stImageCaption"] {
     text-align: center;
+    color: #78675C;
 }
 </style>
 """, unsafe_allow_html=True)
@@ -319,7 +348,7 @@ with tabs[5]:
     )
     with st.container(border=True):
         st.markdown(f"#### :material/bar_chart: Grafik P({pos}|X) per balita")
-        st.bar_chart(hasil.set_index("Kode")[f"P({pos}|X)"], height=320)
+        st.bar_chart(hasil.set_index("Kode")[f"P({pos}|X)"], height=320, color="#8C6239")
 
 # ---------- 6. evaluasi
 with tabs[6]:
